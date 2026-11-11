@@ -67,3 +67,13 @@ yard.mark_failed(ready[0].id)   # requeued, attempts=1
 GitHub Actions runs `pytest` on push (Python 3.12). Badge:
 
 [![tests](https://github.com/TechGuardCoders/chain-gang/actions/workflows/ci.yml/badge.svg)](https://github.com/TechGuardCoders/chain-gang/actions/workflows/ci.yml)
+
+## Docker
+
+Multi-stage, multi-arch (amd64 + arm64), non-root runtime image.
+
+```bash
+docker build --target test .          # run the test suite in-container
+docker build -t chain-gang .              # runtime image (smoke import)
+docker run --rm chain-gang
+```
